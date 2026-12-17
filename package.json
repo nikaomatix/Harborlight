@@ -1,0 +1,46 @@
+{
+  "name": "harborlight-design-system",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "storybook": "storybook dev -p 6006",
+    "build-storybook": "storybook build",
+    "test": "vitest run --project storybook",
+    "typecheck": "tsc -b"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@chromatic-com/storybook": "^5.6.1",
+    "@storybook/addon-a11y": "^11.0.7",
+    "@storybook/addon-docs": "^11.0.7",
+    "@storybook/addon-mcp": "^11.0.7",
+    "@storybook/addon-themes": "^11.0.7",
+    "@storybook/addon-vitest": "^11.0.7",
+    "@storybook/react-vite": "^11.0.7",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@typescript/native": "npm:typescript@^7.0.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "oxlint": "^1.97.0",
+    "playwright": "^1.66.0",
+    "react-docgen": "^8.0.2",
+    "storybook": "^11.0.7",
+    "tailwindcss": "^4.3.5",
+    "typescript": "npm:@typescript/typescript6@^6.0.2",
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
+  },
+  "description": "Harborlight design system: React components, tokens and Storybook with MCP for AI agents."
+}

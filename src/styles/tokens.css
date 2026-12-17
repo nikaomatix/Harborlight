@@ -1,0 +1,188 @@
+/*
+ * Harborlight design tokens.
+ * Source of truth: the "Harborlight color system" doc. Values match the
+ * Harborlight component prototype.
+ *
+ * Light values live on :root. Dark values apply when an ancestor has
+ * data-theme="dark". Components never use these variables directly:
+ * they use the Tailwind utilities generated in theme.css.
+ */
+
+:root {
+  /* Backgrounds */
+  --hl-bg-canvas: #F6F8FA;
+  --hl-bg-surface: #FFFFFF;
+  --hl-bg-subtle: #EDF1F5;
+  --hl-bg-inverse: #16212E;
+
+  /* Text */
+  --hl-text-primary: #16212E;
+  --hl-text-secondary: #4A5868;
+  --hl-text-disabled: #8C99A8;
+  --hl-text-inverse: #FFFFFF;
+  --hl-text-link: #1F5FA8;
+
+  /* Borders and focus */
+  --hl-border-default: #D5DCE4;
+  --hl-border-strong: #6B7889;
+  --hl-border-focus: #1F5FA8;
+  --hl-focus-halo: #BCCFE5;
+  --hl-focus-gap: #FFFFFF;
+
+  /* Primary action */
+  --hl-action-primary-bg: #1F5FA8;
+  --hl-action-primary-hover: #194B85;
+  --hl-action-primary-active: #133863;
+  --hl-action-primary-disabled: #D5DCE4;
+  --hl-action-primary-text: #FFFFFF;
+
+  /* Secondary action */
+  --hl-action-secondary-bg: #FFFFFF;
+  --hl-action-secondary-border: #1F5FA8;
+  --hl-action-secondary-text: #1F5FA8;
+  --hl-action-secondary-hover: #1F5FA8;
+  --hl-action-secondary-hover-text: #FFFFFF;
+  --hl-action-secondary-active: #194B85;
+
+  /* Tertiary action */
+  --hl-action-tertiary-text: #1F5FA8;
+  --hl-action-tertiary-hover: #E4ECF5;
+  --hl-action-tertiary-hover-text: #194B85;
+  --hl-action-tertiary-active-text: #133863;
+
+  /* Danger action */
+  --hl-action-danger-bg: #B42318;
+  --hl-action-danger-hover: #8F1D14;
+  --hl-action-danger-text: #FFFFFF;
+
+  /* Feedback */
+  --hl-feedback-info-bg: #E0F7F5;
+  --hl-feedback-info-border: #0B8A86;
+  --hl-feedback-info-icon: #0B8A86;
+  --hl-feedback-info-text: #0A5E5B;
+  --hl-feedback-success-bg: #E3F1E7;
+  --hl-feedback-success-border: #4A9A66;
+  --hl-feedback-success-icon: #14532D;
+  --hl-feedback-success-text: #14532D;
+  --hl-feedback-warning-bg: #FDF0E6;
+  --hl-feedback-warning-border: #E0823F;
+  --hl-feedback-warning-icon: #9A4510;
+  --hl-feedback-warning-text: #9A4510;
+  --hl-feedback-danger-bg: #FDECEA;
+  --hl-feedback-danger-border: #E0675C;
+  --hl-feedback-danger-icon: #8F1D14;
+  --hl-feedback-danger-text: #8F1D14;
+
+  /* Accent */
+  --hl-accent-bg: #F2B84B;
+  --hl-accent-text: #0D2643;
+  --hl-accent-badge-bg: #8A5C10;
+  --hl-accent-badge-text: #FFFFFF;
+
+  /* Navigation */
+  --hl-nav-bg: #EEF4FC;
+  --hl-nav-border: #D5DCE4;
+  --hl-nav-text: #16212E;
+  --hl-nav-current-text: #1F5FA8;
+  --hl-nav-indicator: #F2B84B;
+  --hl-nav-hover: #E4ECF5;
+  --hl-menu-current-bg: #1F5FA8;
+  --hl-menu-current-text: #FFFFFF;
+  --hl-menu-current-dot: #F2B84B;
+
+  /* Tabs */
+  --hl-tab-selected-bg: #EEF4FC;
+  --hl-tab-selected-text: #1F5FA8;
+  --hl-tab-indicator: #F2B84B;
+  --hl-tab-hover: #EDF1F5;
+
+  /* Highlight card */
+  --hl-card-highlight-bg: #1F5FA8;
+  --hl-card-highlight-label: #D8E6F8;
+  --hl-card-highlight-number: #F2B84B;
+  --hl-card-highlight-text: #FFFFFF;
+
+  /* Overlay */
+  --hl-overlay-scrim: rgba(14, 22, 33, 0.55);
+
+  /* Elevation */
+  --hl-shadow-sm: 0 1px 2px rgba(14, 22, 33, 0.08), 0 1px 3px rgba(14, 22, 33, 0.06);
+  --hl-shadow-md: 0 4px 12px rgba(14, 22, 33, 0.10);
+  --hl-shadow-lg: 0 16px 40px rgba(14, 22, 33, 0.22);
+}
+
+[data-theme='dark'] {
+  --hl-bg-canvas: #0E1621;
+  --hl-bg-surface: #16212E;
+  --hl-bg-subtle: #2A3A4D;
+  --hl-bg-inverse: #F6F8FA;
+
+  --hl-text-primary: #E6EDF5;
+  --hl-text-secondary: #A7B4C4;
+  --hl-text-disabled: #5C6B7D;
+  --hl-text-inverse: #0E1621;
+  --hl-text-link: #6FA3E8;
+
+  --hl-border-default: #2A3A4D;
+  --hl-border-strong: #6B7889;
+  --hl-border-focus: #6FA3E8;
+  --hl-focus-halo: #314866;
+  --hl-focus-gap: #16212E;
+
+  --hl-action-primary-bg: #6FA3E8;
+  --hl-action-primary-hover: #8BB6EC;
+  --hl-action-primary-active: #B0CDF1;
+  --hl-action-primary-disabled: #2A3A4D;
+  --hl-action-primary-text: #0E1621;
+
+  --hl-action-secondary-bg: transparent;
+  --hl-action-secondary-border: #6FA3E8;
+  --hl-action-secondary-text: #6FA3E8;
+  --hl-action-secondary-hover: #6FA3E8;
+  --hl-action-secondary-hover-text: #0E1621;
+  --hl-action-secondary-active: #8BB6EC;
+
+  --hl-action-tertiary-text: #6FA3E8;
+  --hl-action-tertiary-hover: #12294A;
+  --hl-action-tertiary-hover-text: #8BB6EC;
+  --hl-action-tertiary-active-text: #B0CDF1;
+
+  --hl-action-danger-bg: #F59B93;
+  --hl-action-danger-hover: #FAD3CF;
+  --hl-action-danger-text: #0E1621;
+
+  --hl-feedback-info-bg: #082E2E;
+  --hl-feedback-info-border: #138C86;
+  --hl-feedback-info-icon: #5EE0D6;
+  --hl-feedback-info-text: #5EE0D6;
+  --hl-feedback-success-bg: #0E2A19;
+  --hl-feedback-success-border: #1E6B3F;
+  --hl-feedback-success-icon: #7CC496;
+  --hl-feedback-success-text: #7CC496;
+  --hl-feedback-warning-bg: #3A230F;
+  --hl-feedback-warning-border: #B4530F;
+  --hl-feedback-warning-icon: #F5A86B;
+  --hl-feedback-warning-text: #F5A86B;
+  --hl-feedback-danger-bg: #3B1513;
+  --hl-feedback-danger-border: #B42318;
+  --hl-feedback-danger-icon: #F59B93;
+  --hl-feedback-danger-text: #F59B93;
+
+  --hl-nav-bg: #12294A;
+  --hl-nav-border: #2A3A4D;
+  --hl-nav-text: #E6EDF5;
+  --hl-nav-current-text: #6FA3E8;
+  --hl-nav-hover: #1D385D;
+  --hl-menu-current-bg: #263851;
+  --hl-menu-current-text: #E6EDF5;
+
+  --hl-tab-selected-bg: #12294A;
+  --hl-tab-selected-text: #6FA3E8;
+  --hl-tab-hover: #2A3A4D;
+
+  --hl-overlay-scrim: rgba(0, 0, 0, 0.65);
+
+  --hl-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --hl-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.45);
+  --hl-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+}

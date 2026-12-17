@@ -1,0 +1,156 @@
+/*
+ * Tailwind entry point for the Harborlight design system.
+ *
+ * Tailwind's default palette, fonts, radii and shadows are switched off with
+ * `initial`, so only Harborlight tokens exist as utilities. Agents (and people)
+ * cannot fall back to classes like bg-blue-600 or arbitrary hex values.
+ */
+@import 'tailwindcss';
+@import './tokens.css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-bg-canvas: var(--hl-bg-canvas);
+  --color-bg-surface: var(--hl-bg-surface);
+  --color-bg-subtle: var(--hl-bg-subtle);
+  --color-bg-inverse: var(--hl-bg-inverse);
+
+  --color-text-primary: var(--hl-text-primary);
+  --color-text-secondary: var(--hl-text-secondary);
+  --color-text-disabled: var(--hl-text-disabled);
+  --color-text-inverse: var(--hl-text-inverse);
+  --color-text-link: var(--hl-text-link);
+
+  --color-border-default: var(--hl-border-default);
+  --color-border-strong: var(--hl-border-strong);
+  --color-border-focus: var(--hl-border-focus);
+  --color-focus-halo: var(--hl-focus-halo);
+  --color-focus-gap: var(--hl-focus-gap);
+
+  --color-action-primary-bg: var(--hl-action-primary-bg);
+  --color-action-primary-hover: var(--hl-action-primary-hover);
+  --color-action-primary-active: var(--hl-action-primary-active);
+  --color-action-primary-disabled: var(--hl-action-primary-disabled);
+  --color-action-primary-text: var(--hl-action-primary-text);
+
+  --color-action-secondary-bg: var(--hl-action-secondary-bg);
+  --color-action-secondary-border: var(--hl-action-secondary-border);
+  --color-action-secondary-text: var(--hl-action-secondary-text);
+  --color-action-secondary-hover: var(--hl-action-secondary-hover);
+  --color-action-secondary-hover-text: var(--hl-action-secondary-hover-text);
+  --color-action-secondary-active: var(--hl-action-secondary-active);
+
+  --color-action-tertiary-text: var(--hl-action-tertiary-text);
+  --color-action-tertiary-hover: var(--hl-action-tertiary-hover);
+  --color-action-tertiary-hover-text: var(--hl-action-tertiary-hover-text);
+  --color-action-tertiary-active-text: var(--hl-action-tertiary-active-text);
+
+  --color-action-danger-bg: var(--hl-action-danger-bg);
+  --color-action-danger-hover: var(--hl-action-danger-hover);
+  --color-action-danger-text: var(--hl-action-danger-text);
+
+  --color-feedback-info-bg: var(--hl-feedback-info-bg);
+  --color-feedback-info-border: var(--hl-feedback-info-border);
+  --color-feedback-info-icon: var(--hl-feedback-info-icon);
+  --color-feedback-info-text: var(--hl-feedback-info-text);
+  --color-feedback-success-bg: var(--hl-feedback-success-bg);
+  --color-feedback-success-border: var(--hl-feedback-success-border);
+  --color-feedback-success-icon: var(--hl-feedback-success-icon);
+  --color-feedback-success-text: var(--hl-feedback-success-text);
+  --color-feedback-warning-bg: var(--hl-feedback-warning-bg);
+  --color-feedback-warning-border: var(--hl-feedback-warning-border);
+  --color-feedback-warning-icon: var(--hl-feedback-warning-icon);
+  --color-feedback-warning-text: var(--hl-feedback-warning-text);
+  --color-feedback-danger-bg: var(--hl-feedback-danger-bg);
+  --color-feedback-danger-border: var(--hl-feedback-danger-border);
+  --color-feedback-danger-icon: var(--hl-feedback-danger-icon);
+  --color-feedback-danger-text: var(--hl-feedback-danger-text);
+
+  --color-accent-bg: var(--hl-accent-bg);
+  --color-accent-text: var(--hl-accent-text);
+  --color-accent-badge-bg: var(--hl-accent-badge-bg);
+  --color-accent-badge-text: var(--hl-accent-badge-text);
+
+  --color-nav-bg: var(--hl-nav-bg);
+  --color-nav-border: var(--hl-nav-border);
+  --color-nav-text: var(--hl-nav-text);
+  --color-nav-current-text: var(--hl-nav-current-text);
+  --color-nav-indicator: var(--hl-nav-indicator);
+  --color-nav-hover: var(--hl-nav-hover);
+  --color-menu-current-bg: var(--hl-menu-current-bg);
+  --color-menu-current-text: var(--hl-menu-current-text);
+  --color-menu-current-dot: var(--hl-menu-current-dot);
+
+  --color-tab-selected-bg: var(--hl-tab-selected-bg);
+  --color-tab-selected-text: var(--hl-tab-selected-text);
+  --color-tab-indicator: var(--hl-tab-indicator);
+  --color-tab-hover: var(--hl-tab-hover);
+
+  --color-card-highlight-bg: var(--hl-card-highlight-bg);
+  --color-card-highlight-label: var(--hl-card-highlight-label);
+  --color-card-highlight-number: var(--hl-card-highlight-number);
+  --color-card-highlight-text: var(--hl-card-highlight-text);
+
+  --color-overlay-scrim: var(--hl-overlay-scrim);
+
+  /* Typography */
+  --font-*: initial;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+
+  /* Type sizes added to Tailwind's scale */
+  --text-button-lg: 17px;
+  --text-button-lg--line-height: 1;
+  --text-label: 15px;
+  --text-label--line-height: 1.35;
+  --text-display-number: 72px;
+  --text-display-number--line-height: 0.9;
+
+  /* Corner radius */
+  --radius-*: initial;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-menu: 10px;
+  --radius-full: 9999px;
+
+  /* Elevation and focus */
+  --shadow-*: initial;
+  --shadow-sm: var(--hl-shadow-sm);
+  --shadow-md: var(--hl-shadow-md);
+  --shadow-lg: var(--hl-shadow-lg);
+  --shadow-focus: 0 0 0 3px var(--hl-focus-halo);
+  --shadow-focus-gap: 0 0 0 2px var(--hl-focus-gap), 0 0 0 5px var(--hl-focus-halo);
+}
+
+/* Control border weight used by buttons, inputs and cards: 1.5px */
+@utility border-control {
+  border-width: 1.5px;
+}
+
+/* Underline weight for tertiary buttons and text links */
+@utility decoration-link {
+  text-decoration-thickness: 1.5px;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--hl-text-primary);
+    background: var(--hl-bg-canvas);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
