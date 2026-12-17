@@ -13,6 +13,18 @@ Harborlight is a fictional community workshop booking platform. This repo holds 
 - Focus: filled and secondary controls use `shadow-focus-gap`; tertiary controls use `shadow-focus`. Never remove a focus style.
 - Select: never place it inside a container that clips its contents (`overflow-hidden`, `overflow-auto`, `overflow-scroll`, `overflow-clip`). Its option list opens inside the component and would be cut off, and the container may scroll and hide the field. Leave room below the field for the open list.
 
+## Page layout
+
+Spacing for screens and pages built from the components, taken from the Harborlight prototype. Use Tailwind's spacing scale (1 step = 4px); never arbitrary values.
+
+- Navigation: full width at the top of the page, outside the content container.
+- Content container: `mx-auto w-full max-w-310 px-5 pt-6 pb-16` (1240px wide; 20px sides, 24px top, 64px bottom).
+- Sections: stack with `flex flex-col gap-5` (20px between sections). A section heading sits 12px above its content (`gap-3` inside the section).
+- Card grids: `grid gap-5` (20px between cards) with `grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`. Never place cards side by side without a gap.
+- Forms: fields stack with `flex flex-col gap-5`; related checkboxes in a `fieldset` stack with `gap-3`; the form's buttons sit in a row with `gap-3`, 24px below the last field (`mt-6`).
+- Inline groups (badges, buttons, icon rows): `flex flex-wrap items-center gap-3`.
+- Every page or screen story uses `parameters: { layout: 'fullscreen' }`, so the container's own padding shows as it will in the product.
+
 ## Boundaries
 
 - Work only on feature branches; never commit to `main`.
