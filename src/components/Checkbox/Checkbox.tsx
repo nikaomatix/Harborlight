@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, type InputHTMLAttributes, type ReactNode } from 'react';
+import { useId, useLayoutEffect, useRef, type InputHTMLAttributes, type ReactNode } from 'react';
 import { cn } from '../../utils/cn';
 import { FieldError } from '../Field/Field';
 
@@ -24,9 +24,13 @@ export function Checkbox({ label, description, indeterminate = false, error, id,
   const errorId = `${inputId}-error`;
   const ref = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
+  // `indeterminate` exists only as a DOM property, not an HTML attribute, so it is set here.
+  // A layout effect runs before the browser paints and before tests run, so the dash never
+  // shows late. It runs on every render because a click clears the DOM value by itself,
+  // and React would not set it again while the prop stays the same.
+  useLayoutEffect(() => {
     if (ref.current) ref.current.indeterminate = indeterminate;
-  }, [indeterminate]);
+  });
 
   return (
     <div className={cn('flex flex-col gap-1.5', className)}>

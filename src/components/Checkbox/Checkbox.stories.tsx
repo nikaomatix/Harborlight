@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import preview from '../../../.storybook/preview';
-import { expect } from 'storybook/test';
+import { expect, waitFor } from 'storybook/test';
 import { Checkbox } from './Checkbox';
 
 const meta = preview.meta({
@@ -25,7 +25,9 @@ export const Indeterminate = meta.story({
   args: { label: 'Select all', indeterminate: true },
   play: async ({ canvas }) => {
     const box = canvas.getByRole('checkbox', { name: 'Select all' }) as HTMLInputElement;
-    await expect(box.indeterminate).toBe(true);
+    await waitFor(() => expect(box.indeterminate).toBe(true));
+    // It is neither checked nor unchecked: screen readers announce "mixed".
+    await expect(box).toBePartiallyChecked();
   },
 });
 
@@ -85,10 +87,11 @@ export const Group = meta.story({
   render: () => <AddOnGroup />,
   play: async ({ canvas, userEvent }) => {
     const selectAll = canvas.getByRole('checkbox', { name: 'Select all' }) as HTMLInputElement;
-    await expect(selectAll.indeterminate).toBe(true);
+    await waitFor(() => expect(selectAll.indeterminate).toBe(true));
     await userEvent.click(selectAll);
     await expect(canvas.getByRole('checkbox', { name: /Locker for the day/ })).toBeChecked();
-    await expect(selectAll.indeterminate).toBe(false);
+    await waitFor(() => expect(selectAll.indeterminate).toBe(false));
+    await expect(selectAll).toBeChecked();
   },
 });
 
