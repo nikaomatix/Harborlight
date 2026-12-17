@@ -102,6 +102,29 @@ export const Disabled = meta.story({
   args: { label: 'Instructor', placeholder: 'Assigned after booking', disabled: true },
 });
 
+/**
+ * Known limitation, shown on purpose: the panel clips its contents, so the open
+ * list is cut off at the panel's bottom edge, and the panel scrolls to show the
+ * highlighted option, which hides the field and its label. Don't place a Select this way.
+ */
+export const InsideClippingContainer = meta.story({
+  name: 'Inside a clipping container',
+  decorators: [
+    (Story) => (
+      <div className="h-36 overflow-hidden rounded-lg border border-border-default bg-bg-surface p-4">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: /Time slot/ }));
+    const list = canvas.getByRole('listbox');
+    const panel = list.closest('.overflow-hidden') as HTMLElement;
+    // The list reaches past the panel's bottom edge, so part of it is hidden.
+    await expect(list.getBoundingClientRect().bottom).toBeGreaterThan(panel.getBoundingClientRect().bottom);
+  },
+});
+
 export const Dark = meta.story({
   globals: { theme: 'dark' },
   args: { defaultValue: 'sat-9' },

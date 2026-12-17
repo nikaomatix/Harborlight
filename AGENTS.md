@@ -11,6 +11,7 @@ Harborlight is a fictional community workshop booking platform. This repo holds 
 - All stories pass the accessibility tests (WCAG 2.2 AA) before review: `npm test`.
 - Text: Inter (`font-sans`) for UI and body text, Space Grotesk (`font-display`) for headings and featured numbers. Sentence case for labels and buttons.
 - Focus: filled and secondary controls use `shadow-focus-gap`; tertiary controls use `shadow-focus`. Never remove a focus style.
+- Select: never place it inside a container that clips its contents (`overflow-hidden`, `overflow-auto`, `overflow-scroll`, `overflow-clip`). Its option list opens inside the component and would be cut off, and the container may scroll and hide the field. Leave room below the field for the open list.
 
 ## Boundaries
 
