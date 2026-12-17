@@ -32,6 +32,14 @@ export type SelectProps = {
 /**
  * Custom listbox select (ARIA listbox pattern). Arrow keys, Home, End, Enter,
  * Space, Escape and type-ahead are supported.
+ *
+ * Placement: the option list opens inside the component, below the field. Do not
+ * put a Select inside a container that clips its contents (`overflow-hidden`,
+ * `overflow-auto`, `overflow-scroll`, `overflow-clip`), such as a scrolling panel,
+ * a table cell or a card with clipped corners: the list is cut off at that
+ * container's edge, and the container may scroll to show the highlighted option,
+ * which hides the field and its label. Leave room below the field for the open list (up to 256px,
+ * about 5 options, before it scrolls). See the "Inside a clipping container" story.
  */
 export function Select({
   label,
