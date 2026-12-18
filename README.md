@@ -57,6 +57,18 @@ src/styles/theme.css    Tailwind entry: maps each variable to a utility and swit
 - Dark mode: set `data-theme="dark"` on any ancestor. The `dark:` variant follows the same attribute. In Storybook, use the theme switcher in the toolbar (from `@storybook/addon-themes`); the **Backgrounds** menu offers the canvas, surface, subtle and inverse token colors.
 - Fonts: Inter (`font-sans`) and Space Grotesk (`font-display`), loaded from Google Fonts in `.storybook/preview-head.html`.
 
+## Switching themes
+
+Light is the default. Switch with the package's helper, never by setting `data-theme` yourself:
+
+```ts
+import { getTheme, setTheme } from 'harborlight-design-system';
+
+setTheme(getTheme() === 'light' ? 'dark' : 'light');
+```
+
+`setTheme` pauses CSS transitions while the theme changes. Without that, components that fade their colors (buttons, links, fields) would briefly show light text on a dark background, or the reverse, and fail contrast checks. Storybook's theme switch uses the same helper.
+
 ## Components
 
 | # | Component | Status |

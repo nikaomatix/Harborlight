@@ -1,19 +1,25 @@
 import { definePreview } from '@storybook/react-vite';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
-import addonThemes, { withThemeByDataAttribute } from '@storybook/addon-themes';
+import addonThemes, { DecoratorHelpers } from '@storybook/addon-themes';
+import { setTheme, type Theme } from '../src/theme';
 import '../src/styles/theme.css';
+
+const { initializeThemeState, pluckThemeFromContext } = DecoratorHelpers;
+// Adds the light/dark switch to the toolbar.
+initializeThemeState(['light', 'dark'], 'light');
 
 export default definePreview({
   addons: [addonA11y(), addonDocs(), addonThemes()],
   initialGlobals: { backgrounds: { value: 'canvas' } },
   decorators: [
-    // Sets data-theme on <html>, which switches tokens.css between light and dark.
-    withThemeByDataAttribute({
-      themes: { light: 'light', dark: 'dark' },
-      defaultTheme: 'light',
-      attributeName: 'data-theme',
-    }),
+    // Switches the theme with the library's setTheme, the way apps do: it sets
+    // data-theme on <html> with transitions paused, so colors never mix mid-switch.
+    (Story, context) => {
+      const theme = (pluckThemeFromContext(context) || 'light') as Theme;
+      setTheme(theme);
+      return <Story />;
+    },
   ],
   parameters: {
     layout: 'padded',
