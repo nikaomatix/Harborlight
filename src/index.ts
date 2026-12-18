@@ -11,4 +11,5 @@ export * from './components/Tabs';
 export * from './components/Navigation';
 export * from './components/Modal';
 export { LighthouseMark } from './brand/LighthouseMark';
+export * from './theme';
 export * from './icons';
