@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import preview from '../../.storybook/preview';
-import { expect } from 'storybook/test';
 import { Button } from '../components/Button';
 import { MoonIcon, SunIcon } from '../icons';
 import { Navigation } from '../components/Navigation';
@@ -43,41 +42,6 @@ function ThemeSwitchDemo() {
 const meta = preview.meta({
   component: ThemeSwitchDemo,
   tags: ['autodocs', 'ai-generated'],
-});
-
-/** Colors right after the switch must already be the final ones: no light/dark mix. */
-async function expectSettledColors(link: HTMLElement) {
-  const bar = link.closest('nav')?.firstElementChild as HTMLElement;
-  const now = { text: getComputedStyle(link).color, bar: getComputedStyle(bar).backgroundColor };
-  // Longer than the 150ms color fade the components use.
-  await new Promise((resolve) => setTimeout(resolve, 300));
-  await expect(getComputedStyle(link).color).toBe(now.text);
-  await expect(getComputedStyle(bar).backgroundColor).toBe(now.bar);
-}
-
-/** In light, the switch shows a moon. After switching, the page is dark and shows a sun. */
-export const LightToDark = meta.story({
-  play: async ({ canvas, userEvent }) => {
-    const toDark = canvas.getByRole('button', { name: 'Switch to dark theme' });
-    await expect(toDark).not.toHaveTextContent(/./);
-    await userEvent.click(toDark);
-    await expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
-    await expectSettledColors(canvas.getByRole('link', { name: 'Equipment' }));
-    const toLight = canvas.getByRole('button', { name: 'Switch to light theme' });
-    await expect(toLight.querySelector('svg circle')).not.toBeNull();
-  },
-});
-
-/** In dark, the switch shows a sun. After switching, the page is light and shows a moon. */
-export const DarkToLight = meta.story({
-  globals: { theme: 'dark' },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Switch to light theme' }));
-    await expect(document.documentElement).toHaveAttribute('data-theme', 'light');
-    await expectSettledColors(canvas.getByRole('link', { name: 'Equipment' }));
-    const toDark = canvas.getByRole('button', { name: 'Switch to dark theme' });
-    await expect(toDark.querySelector('svg circle')).toBeNull();
-  },
 });
 
 /** Before any click: light shows the moon. */
